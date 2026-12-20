@@ -1,0 +1,8 @@
+flowchart LR
+  C([Navigateur / client HTTP]) -->|HTTP :8080/UniShop| S[Servlets Jakarta<br/>CatalogueServlet /produits<br/>RechercheServlet /recherche<br/>DetailProduitServlet /produit<br/>CommandeServlet /commande]
+  S -->|forward + attributs| V[Vues JSP / JSTL<br/>WEB-INF/views]
+  V -->|HTML| C
+  S --> D[DAO JDBC<br/>ProduitDAO / CommandeDAO<br/>validation et transactions]
+  D --> M[Modèle métier<br/>Produit]
+  D -->|SQL : SELECT / INSERT / UPDATE<br/>transaction et verrou stock| DB[(MySQL<br/>unishop_db)]
+  D -.->|DBUtil + db.properties| CFG[Configuration JDBC]

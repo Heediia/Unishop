@@ -1,0 +1,5 @@
+flowchart LR
+  C([Client / Postman / navigateur]) -->|HTTP REST :8081| CTRL[Controllers REST<br/>/api/produits<br/>/api/commandes<br/>/api/clients]
+  CTRL --> S[Services métier<br/>validation et transactions]
+  S --> R[Repositories Spring Data JPA]
+  R --> DB[(MySQL<br/>unishop)]

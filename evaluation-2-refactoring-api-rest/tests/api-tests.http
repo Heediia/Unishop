@@ -1,0 +1,37 @@
+@base = http://localhost:8081
+
+### Liste des produits
+GET {{base}}/api/produits
+
+### Produit 1
+GET {{base}}/api/produits/1
+
+### Produit inexistant -> 404
+GET {{base}}/api/produits/9999
+
+### Créer un client -> 201
+POST {{base}}/api/clients
+Content-Type: application/json
+
+{ "nom": "Test", "prenom": "Adam", "email": "test@unishop.tn", "telephone": "20123456" }
+
+### Liste des clients
+GET {{base}}/api/clients
+
+### Statut d'une commande (adapter l'id)
+PATCH {{base}}/api/commandes/1/statut
+Content-Type: application/json
+
+{ "statut": "VALIDEE" }
+
+### Créer une commande (clientId et produitId à adapter) -> 201, stock décrémenté
+POST {{base}}/api/commandes
+Content-Type: application/json
+
+{ "clientId": 1, "lignes": [ { "produitId": 1, "quantite": 2 } ] }
+
+### Stock insuffisant -> 422/409 selon GlobalExceptionHandler
+POST {{base}}/api/commandes
+Content-Type: application/json
+
+{ "clientId": 1, "lignes": [ { "produitId": 1, "quantite": 100000 } ] }

@@ -1,0 +1,32 @@
+@gateway = http://localhost:8080
+
+### Produits (via gateway -> product-service)
+GET {{gateway}}/api/produits
+
+### Commande valide -> 200/201, stock décrémenté
+POST {{gateway}}/api/commandes
+Content-Type: application/json
+
+{ "produitId": 1, "quantite": 2 }
+
+### Stock insuffisant -> 409
+POST {{gateway}}/api/commandes
+Content-Type: application/json
+
+{ "produitId": 1, "quantite": 100000 }
+
+### Produit inexistant -> 404
+POST {{gateway}}/api/commandes
+Content-Type: application/json
+
+{ "produitId": 9999, "quantite": 1 }
+
+### Quantité invalide -> 400
+POST {{gateway}}/api/commandes
+Content-Type: application/json
+
+{ "produitId": 1, "quantite": 0 }
+
+### Liste des commandes
+GET {{gateway}}/api/commandes
+### -> Tester aussi : arrêter product-service puis POST commande -> 503 "Catalogue indisponible"

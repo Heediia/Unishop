@@ -1,0 +1,23 @@
+# Build output
+target/
+*.class
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+# Local DB of Camunda (H2)
+camunda-db*
+# Archives
+*.zip
+*.rar
+*.7z
+# Secrets
+.env
+
+
+#maven
+*.mvn/
+*.cmd
+mvnw

@@ -1,0 +1,18 @@
+flowchart LR
+  C([Client]) -->|"Démarre un processus :8082"| Start((Demande client))
+
+  subgraph SOA["Application SOA Spring Boot / Camunda :8082"]
+    Start --> Verify[Verifier le produit]
+    Verify --> Stock{Stock suffisant ?}
+    Stock -->|Oui| Create[Creer la commande]
+    Create --> Confirm[Confirmer au client]
+    Confirm --> SuccessEnd((Commande confirmee))
+    Stock -->|Non| Refusal[Informer du refus]
+    Create -->|"Erreur HTTP 4xx"| Refusal
+    Refusal --> RefusalEnd((Commande refusee))
+  end
+
+  Verify -.->|"GET /api/produits/{id}"| API["UniShop REST API :8081"]
+  Create -.->|"POST /api/commandes"| API
+  API --> DB[("MySQL<br/>unishop")]
+  SOA --- H2[("H2<br/>persistance Camunda")]
